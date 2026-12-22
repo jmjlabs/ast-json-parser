@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ast-json-parser — RFC 8259 Lexer &amp; AST Playground | @jmjlabs</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div>
+      <div class="eyebrow">@jmjlabs // Category 2 — Parsers &amp; Compilers (Java 25 + TeaVM)</div>
+      <h1>ast-json-parser</h1>
+      <p class="subtitle">Strict RFC 8259 recursive-descent JSON lexer, UTF-16 surrogate validator, sealed AST builder, and RFC 6901 JSON Pointer engine compiled from Java bytecode via TeaVM.</p>
+    </div>
+    <div id="wasmStatus" class="runtime-badge">Booting TeaVM Java Runtime...</div>
+  </header>
+
+  <main class="grid-layout">
+    <section class="panel">
+      <div class="panel-title">
+        <span>JSON Input &amp; RFC 6901 Pointer</span>
+        <span>Java Sealed AST</span>
+      </div>
+
+      <div class="preset-bar">
+        <button type="button" data-preset="valid">Valid Nested + UTF-16</button>
+        <button type="button" data-preset="trailing">Trailing Comma Error</button>
+        <button type="button" data-preset="leadzero">Leading Zero Error</button>
+        <button type="button" data-preset="dupkey">Duplicate Key Guard</button>
+        <button type="button" data-preset="depth">Max Depth Overflow</button>
+      </div>
+
+      <div class="field-group">
+        <label for="sourceInput">JSON Document</label>
+        <textarea id="sourceInput" style="min-height: 175px;">{
+  "architect": "Jinto Josan",
+  "runtime": "Java 25 LTS",
+  "features": ["RFC 8259", "UTF-16 \uD83D\uDE80", "RFC 6901"],
+  "strict": true
+}</textarea>
+      </div>
+
+      <div class="inline-fields">
+        <div class="field-group">
+          <label for="pointerInput">RFC 6901 JSON Pointer (e.g. /features/1)</label>
+          <input id="pointerInput" type="text" value="/features/1" />
+        </div>
+        <div class="field-group">
+          <label for="maxDepth">Max Nesting Depth</label>
+          <input id="maxDepth" type="number" min="2" max="512" value="32" />
+        </div>
+      </div>
+
+      <div class="inline-fields">
+        <div class="field-group">
+          <label for="strictKeys">Duplicate Object Keys</label>
+          <select id="strictKeys">
+            <option value="true" selected>Reject Duplicate Keys (--strict-keys)</option>
+            <option value="false">Last-Write-Wins</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="viewMode">Inspector View</label>
+          <select id="viewMode">
+            <option value="ast" selected>AST Tree + Pointer Result</option>
+            <option value="tokens">Lexer Token Stream</option>
+          </select>
+        </div>
+      </div>
+
+      <button id="parseBtn" type="button" class="btn-primary">Tokenize &amp; Parse via TeaVM Java</button>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title">
+        <span>AST Tree / Diagnostic Output</span>
+        <span id="statusBadge">Idle</span>
+      </div>
+
+      <div id="terminalOut" class="terminal-box">Waiting for TeaVM AOT Java runtime...</div>
+
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-label">Validation</div>
+          <div id="mValid" class="metric-val">—</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Tokens</div>
+          <div id="mTokens" class="metric-val">0</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">AST Nodes</div>
+          <div id="mNodes" class="metric-val">0</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Root Kind</div>
+          <div id="mRoot" class="metric-val">—</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Jinto Josan — Independent Solution Architect &amp; Systems Engineer</span>
+    <span><a href="https://github.com/jmjlabs/ast-json-parser">github.com/jmjlabs/ast-json-parser</a> &middot; <a href="https://jinto-josan.github.io">jinto-josan.github.io</a></span>
+  </footer>
+
+  <script src="./teavm.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
